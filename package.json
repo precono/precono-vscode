@@ -1,0 +1,44 @@
+{
+  "name": "precono-vscode",
+  "displayName": "Precono",
+  "description": "Precono diagnostics and quickfix code actions via the precono-lsp language server",
+  "version": "0.1.0",
+  "publisher": "precono",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/precono/precono-vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:json"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Precono",
+      "properties": {
+        "precono.lspPath": {
+          "type": "string",
+          "default": "precono-lsp",
+          "description": "Path to the precono-lsp language server executable."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0"
+  }
+}
