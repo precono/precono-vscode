@@ -49,3 +49,21 @@ jobs:
             gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
           fi
           gh release upload "$TAG" ./*.vsix --clobber
+      - name: Publish to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "${VSCE_PAT:-}" ]; then
+            echo "VSCE_PAT is not configured; skipping Visual Studio Marketplace publish"
+            exit 0
+          fi
+          npx vsce publish --packagePath ./*.vsix --pat "${VSCE_PAT}"
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "${OVSX_PAT:-}" ]; then
+            echo "OVSX_PAT is not configured; skipping Open VSX publish"
+            exit 0
+          fi
+          npx --yes ovsx publish ./*.vsix --pat "${OVSX_PAT}"
