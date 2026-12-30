@@ -3,9 +3,9 @@
 VS Code extension that connects the editor to the
 [`precono-lsp`](https://github.com/precono/precono-rs) language server:
 
-- validates open JSON documents as Precono messages with the canonical CLI
-  document-target detection and reports schema violations at their source
-  ranges;
+- validates open Precono documents (`*.precono.json`, `precono.json`) with
+  canonical CLI document-target detection and reports schema violations at
+  their source ranges;
 - uses LSP 3.18 pull diagnostics (`textDocument/diagnostic` and
   `workspace/diagnostic`) with incremental document sync when the VS Code
   language client negotiates them;
@@ -15,32 +15,48 @@ VS Code extension that connects the editor to the
 ## Requirements
 
 Install `precono-lsp` and make it available on `PATH`, or set
-`precono.lspPath` in settings to its absolute path. Prebuilt binaries are
-attached to [precono-rs releases](https://github.com/precono/precono-rs/releases)
+`precono.lspPath` in settings to its path. The extension also searches
+`~/.cargo/bin`. Prebuilt binaries are attached to
+[precono-rs releases](https://github.com/precono/precono-rs/releases)
 (`precono-<version>-<target>.tar.gz`), or install with `cargo install precono`.
 
 ## Install the extension
 
-Download the `.vsix` attached to
-[precono-vscode releases](https://github.com/precono/precono-vscode/releases)
-and install it:
+From the Visual Studio Marketplace or Open VSX, search for **Precono**
+(`precono.precono-vscode`), or download the `.vsix` attached to
+[precono-vscode releases](https://github.com/precono/precono-vscode/releases):
 
 ```sh
-code --install-extension precono-vscode-0.1.0.vsix
+code --install-extension precono-vscode-0.1.1.vsix
 ```
+
+## Language association
+
+Precono files are automatically associated with the `precono-json` language
+when their name is `precono.json` or ends with `.precono.json` (for example
+`diagnostic.precono.json`). Other JSON files are left alone by default. Use
+the command **Precono: Validate Current JSON as Precono** or enable
+`precono.validateAllJson` to validate arbitrary JSON files as Precono.
 
 ## Settings
 
 | Setting | Default | Description |
 |---|---|---|
-| `precono.lspPath` | `precono-lsp` | Path to the `precono-lsp` executable. |
+| `precono.lspPath` | `precono-lsp` | Path to the `precono-lsp` executable, or a bare command name searched on `PATH` and in `~/.cargo/bin`. |
+| `precono.validateAllJson` | `false` | Also validate all JSON documents as Precono (legacy behaviour). |
+
+## Releasing
+
+The release workflow attaches the VSIX to the GitHub release and publishes to
+the Visual Studio Marketplace and Open VSX when `VSCE_PAT` and `OVSX_PAT`
+repository secrets are configured; missing secrets are skipped.
 
 ## Development
 
 ```sh
 npm install
 npm test
-npm run package   # produces precono-vscode-0.1.0.vsix
+npm run package   # produces precono-vscode-0.1.1.vsix
 ```
 
 ## License

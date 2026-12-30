@@ -2,7 +2,7 @@
   "name": "precono-vscode",
   "displayName": "Precono",
   "description": "Precono diagnostics and quickfix code actions via the precono-lsp language server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "precono",
   "license": "MIT",
   "repository": {
@@ -17,16 +17,44 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:json"
+    "onLanguage:precono-json",
+    "onLanguage:json",
+    "onCommand:precono.validateCurrentJson"
   ],
   "contributes": {
+    "languages": [
+      {
+        "id": "precono-json",
+        "aliases": [
+          "Precono JSON",
+          "precono-json"
+        ],
+        "filenames": [
+          "precono.json"
+        ],
+        "filenamePatterns": [
+          "*.precono.json"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "precono.validateCurrentJson",
+        "title": "Precono: Validate Current JSON as Precono"
+      }
+    ],
     "configuration": {
       "title": "Precono",
       "properties": {
         "precono.lspPath": {
           "type": "string",
           "default": "precono-lsp",
-          "description": "Path to the precono-lsp language server executable."
+          "description": "Path to the precono-lsp language server executable (PATH and ~/.cargo/bin are searched when a bare command name is given)."
+        },
+        "precono.validateAllJson": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also validate all JSON documents as Precono (legacy behaviour). By default only *.precono.json and precono.json documents are validated."
         }
       }
     }
