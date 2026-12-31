@@ -68,17 +68,24 @@ jobs:
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: |
-          if [ -z "${VSCE_PAT:-}" ]; then
-            echo "VSCE_PAT is not configured; skipping Visual Studio Marketplace publish"
+          if npx vsce publish --packagePath ./*.vsix --oidc --skip-duplicate; then
+            echo "Published to Visual Studio Marketplace via OIDC trusted publishing"
             exit 0
           fi
-          npx vsce publish --packagePath ./*.vsix --pat "${VSCE_PAT}"
+          if [ -n "${VSCE_PAT:-}" ]; then
+            echo "OIDC trusted publishing unavailable; falling back to VSCE_PAT"
+            npx vsce publish --packagePath ./*.vsix --pat "${VSCE_PAT}" --skip-duplicate
+          else
+            echo "::warning::VS Code Marketplace publish skipped: configure OIDC trusted publishing for precono/precono-vscode or set VSCE_PAT"
+          fi
       - name: Publish to Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
-          if [ -z "${OVSX_PAT:-}" ]; then
-            echo "OVSX_PAT is not configured; skipping Open VSX publish"
-            exit 0
+          if [ -n "${OVSX_PAT:-}" ]; then
+            npx --yes ovsx@1.5.1 publish ./*.vsix --pat "${OVSX_PAT}" --skip-duplicate
+          else
+            if ! (unset OVSX_PAT; npx --yes ovsx@1.5.1 publish ./*.vsix --skip-duplicate); then
+              echo "::warning::Open VSX publish skipped: register a trusted publisher for precono.precono-vscode or set OVSX_PAT"
+            fi
           fi
-          npx --yes ovsx publish ./*.vsix --pat "${OVSX_PAT}"

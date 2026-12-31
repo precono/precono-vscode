@@ -49,9 +49,11 @@ the command **Precono: Validate Current JSON as Precono** or enable
 
 The release workflow attaches the VSIX, a deterministic CycloneDX 1.5
 `sbom.json`, a `SHA256SUMS` manifest and build-provenance attestations to the
-GitHub release, and publishes to the Visual Studio Marketplace and Open VSX
-when `VSCE_PAT` and `OVSX_PAT` repository secrets are configured; missing
-secrets are skipped.
+GitHub release. It publishes to the Visual Studio Marketplace via OIDC trusted
+publishing (with `VSCE_PAT` as fallback) and to Open VSX via OIDC trusted
+publishing (or `OVSX_PAT`). Configure a trusted publisher for
+`precono/precono-vscode` and the Release workflow in each registry; missing
+publisher configuration is reported as a warning without failing the release.
 
 ## Development
 
