@@ -47,8 +47,9 @@ the command **Precono: Validate Current JSON as Precono** or enable
 
 ## Releasing
 
-The release workflow attaches the VSIX to the GitHub release and publishes to
-the Visual Studio Marketplace and Open VSX when `VSCE_PAT` and `OVSX_PAT`
+The release workflow attaches the VSIX, a `SHA256SUMS` manifest and a
+build-provenance attestation to the GitHub release, and publishes to the
+Visual Studio Marketplace and Open VSX when `VSCE_PAT` and `OVSX_PAT`
 repository secrets are configured; missing secrets are skipped.
 
 ## Development

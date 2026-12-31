@@ -17,6 +17,10 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,6 +30,14 @@ jobs:
       - run: npm test
       - name: Package the extension
         run: npx vsce package
+      - name: Generate checksum manifest
+        run: sha256sum -- ./*.vsix > SHA256SUMS
+      - name: Attest release artifacts
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            ./*.vsix
+            SHA256SUMS
       - name: Verify the tag matches package.json
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -48,7 +60,7 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
           fi
-          gh release upload "$TAG" ./*.vsix --clobber
+          gh release upload "$TAG" ./*.vsix SHA256SUMS --clobber
       - name: Publish to Visual Studio Marketplace
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
