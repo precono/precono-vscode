@@ -67,7 +67,8 @@
     "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
-    "@vscode/vsce": "^4.1.1"
+    "@vscode/vsce": "^4.1.1",
+    "fast-check": "^5.0.1"
   },
   "overrides": {
     "minimatch": "11.0.31"
