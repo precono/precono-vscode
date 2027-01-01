@@ -43,7 +43,9 @@ jobs:
             sbom.json
             SHA256SUMS
       - name: Stage provenance attestation bundle
-        run: cp "${{ steps.attest.outputs.bundle-path }}" provenance.sigstore.json
+        run: |
+          cp "${{ steps.attest.outputs.bundle-path }}" provenance.sigstore.json
+          cp "${{ steps.attest.outputs.bundle-path }}" provenance.intoto.jsonl
       - name: Verify the tag matches package.json
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -66,7 +68,7 @@ jobs:
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
           fi
-          gh release upload "$TAG" ./*.vsix sbom.json SHA256SUMS provenance.sigstore.json --clobber
+          gh release upload "$TAG" ./*.vsix sbom.json SHA256SUMS provenance.sigstore.json provenance.intoto.jsonl --clobber
       - name: Publish to Visual Studio Marketplace
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
