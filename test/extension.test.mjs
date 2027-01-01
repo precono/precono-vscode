@@ -13,6 +13,8 @@ test("package manifest is a valid VS Code extension", () => {
   assert.equal(manifest.name, "precono-vscode");
   assert.equal(manifest.main, "./extension.js");
   assert.ok(existsSync(manifest.main));
+  assert.equal(manifest.icon, "icon.png");
+  assert.ok(existsSync(manifest.icon));
   assert.ok(manifest.engines.vscode.startsWith("^1."));
   assert.ok(manifest.activationEvents.includes("onLanguage:precono-json"));
   assert.ok(manifest.activationEvents.includes("onCommand:precono.validateCurrentJson"));
