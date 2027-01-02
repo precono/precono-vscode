@@ -27,7 +27,7 @@ From the Visual Studio Marketplace or Open VSX, search for **Precono**
 [precono-vscode releases](https://github.com/precono/precono-vscode/releases):
 
 ```sh
-code --install-extension precono-vscode-0.1.1.vsix
+code --install-extension precono-vscode-0.3.0.vsix
 ```
 
 ## Language association
@@ -60,7 +60,7 @@ publisher configuration is reported as a warning without failing the release.
 ```sh
 npm install
 npm test
-npm run package   # produces precono-vscode-0.1.1.vsix
+npm run package   # produces precono-vscode-0.3.0.vsix
 ```
 
 ## License
